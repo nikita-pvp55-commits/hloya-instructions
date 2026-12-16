@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ХЛОЯ · Инструкции</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Layered cosmic purple & neon pink background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="app">
+    <!-- LIST VIEW -->
+    <main id="listView" class="view view-active">
+      <header class="hero-card">
+        <div class="hero-bg-banner" aria-hidden="true"></div>
+
+        <div class="hero-top">
+          <div class="brand-row">
+            <div class="avatar-ring">
+              <img id="botAvatar" class="bot-avatar" src="assets/avatar-x.jpg" alt="ХЛОЯ" />
+              <span class="status-dot" title="Online"></span>
+            </div>
+            <div class="brand-text">
+              <div class="brand-kicker">ХЛОЯ · @tvoyahloya_bot</div>
+              <h1 class="page-title">Инструкции</h1>
+            </div>
+          </div>
+          <div class="count-pill" id="countPill">10 видео</div>
+        </div>
+
+        <!-- Mascot welcome strip -->
+        <div class="mascot-strip">
+          <div class="mascot-frame">
+            <img src="assets/chloe-character.jpg" alt="Лея" class="mascot-img" />
+          </div>
+          <div class="mascot-bubble">
+            <span class="mascot-name">Лея подскажет</span>
+            <p class="mascot-text">Выбери нужную карточку ниже — внутри короткое видео и шаги.</p>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Найти нужную инструкцию..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div id="categoryChips" class="chips-row" role="tablist" aria-label="Категории"></div>
+      </header>
+
+      <section id="cardsGrid" class="cards-grid" aria-label="Список видеоинструкций"></section>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <p class="empty-title">Ничего не найдено</p>
+        <p class="empty-sub">Попробуй другой запрос или выбери «Все»</p>
+      </div>
+    </main>
+
+    <!-- DETAIL / PLAYER VIEW -->
+    <section id="detailView" class="view hidden" aria-live="polite">
+      <div class="detail-topbar">
+        <button id="backBtn" class="back-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+          <span>Все инструкции</span>
+        </button>
+        <span id="detailStepBadge" class="step-badge">1 / 10</span>
+      </div>
+
+      <div class="player-card">
+        <div class="video-wrap">
+          <video
+            id="videoPlayer"
+            class="video-player"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+          <div id="videoPlaceholder" class="video-placeholder hidden">
+            <div class="placeholder-play">▶</div>
+            <p class="placeholder-text">Здесь будет воспроизводиться видео</p>
+            <p class="placeholder-sub" id="placeholderPath"></p>
+          </div>
+        </div>
+
+        <div class="detail-body">
+          <div class="detail-meta">
+            <span id="detailCategory" class="detail-tag">Инструкция</span>
+            <span id="detailDuration" class="detail-duration"></span>
+          </div>
+          <h2 id="detailTitle" class="detail-title"></h2>
+          <div id="detailDescription" class="detail-description"></div>
+        </div>
+      </div>
+
+      <div class="detail-nav">
+        <button id="prevBtn" class="nav-btn" type="button">← Предыдущая</button>
+        <button id="nextBtn" class="nav-btn nav-btn-primary" type="button">Следующая →</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="data/instructions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
