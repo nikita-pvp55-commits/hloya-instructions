@@ -5,8 +5,8 @@
     tg.ready();
     tg.expand();
     try {
-      tg.setHeaderColor('#080412');
-      tg.setBackgroundColor('#080412');
+      tg.setHeaderColor('#120308');
+      tg.setBackgroundColor('#120308');
     } catch (_) {}
   }
 
@@ -45,10 +45,10 @@
   let activeCategory = 'Все';
 
   const sceneGradients = [
-    'radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.45), transparent 55%), linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #a855f7 100%)',
-    'radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.35), transparent 55%), linear-gradient(135deg, #1e1b4b 0%, #5b21b6 55%, #9333ea 100%)',
-    'radial-gradient(circle at 30% 80%, rgba(244, 114, 182, 0.4), transparent 55%), linear-gradient(135deg, #3b0764 0%, #7e22ce 50%, #c026d3 100%)',
-    'radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.45), transparent 55%), linear-gradient(135deg, #170936 0%, #4c1d95 55%, #7c3aed 100%)'
+    'radial-gradient(circle at 20% 20%, rgba(255, 110, 150, 0.45), transparent 55%), linear-gradient(135deg, #3d0a1c 0%, #8f1239 55%, #e74d83 100%)',
+    'radial-gradient(circle at 80% 20%, rgba(253, 164, 175, 0.35), transparent 55%), linear-gradient(135deg, #2a0712 0%, #7a1030 55%, #be1846 100%)',
+    'radial-gradient(circle at 30% 80%, rgba(255, 140, 175, 0.4), transparent 55%), linear-gradient(135deg, #4a0a22 0%, #a3153f 50%, #e74d83 100%)',
+    'radial-gradient(circle at 75% 75%, rgba(231, 77, 131, 0.45), transparent 55%), linear-gradient(135deg, #230510 0%, #6b0f2a 55%, #be1846 100%)'
   ];
 
   function haptic() {
