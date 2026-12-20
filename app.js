@@ -51,16 +51,19 @@
     'radial-gradient(circle at 75% 75%, rgba(231, 77, 131, 0.45), transparent 55%), linear-gradient(135deg, #230510 0%, #6b0f2a 55%, #be1846 100%)'
   ];
 
-  const categoryAccents = {
-    'Старт': '255, 92, 138',
-    'Функции': '255, 138, 76',
-    'Медиа': '192, 107, 255',
-    'История': '255, 194, 71',
-    'Оплата': '74, 222, 128',
-    'Настройки': '56, 214, 232'
-  };
+  // Уникальный цвет для каждой карточки (по порядку), соседние не повторяются
+  const accents = [
+    '92, 140, 255',  // 1 синий
+    '255, 138, 76',  // 2 оранжевый
+    '192, 107, 255', // 3 фиолетовый
+    '255, 194, 71',  // 4 золотой
+    '52, 211, 153',  // 5 изумрудный
+    '56, 214, 232',  // 6 голубой
+    '240, 98, 230',  // 7 фуксия
+    '163, 230, 53'   // 8 лайм
+  ];
   const defaultAccent = '231, 77, 131';
-  const accentFor = (cat) => categoryAccents[cat] || defaultAccent;
+  const accentFor = (idx) => accents[idx % accents.length] || defaultAccent;
 
   function haptic() {
     if (tg && tg.HapticFeedback) {
@@ -79,7 +82,6 @@
       btn.type = 'button';
       btn.className = `chip ${cat === activeCategory ? 'active' : ''}`;
       btn.textContent = cat;
-      btn.style.setProperty('--accent', cat === 'Все' ? defaultAccent : accentFor(cat));
       btn.addEventListener('click', () => {
         haptic();
         activeCategory = cat;
@@ -120,7 +122,7 @@
       card.type = 'button';
       card.className = 'card';
       card.setAttribute('aria-label', item.title);
-      card.style.setProperty('--accent', accentFor(item.category));
+      card.style.setProperty('--accent', accentFor(idx));
 
       const gradient = item.gradient || sceneGradients[idx % sceneGradients.length];
       const coverHtml = item.cover
@@ -174,7 +176,7 @@
 
     detailStepBadge.textContent = `${index + 1} / ${instructions.length}`;
     detailCategory.textContent = item.category || 'Инструкция';
-    detailView.style.setProperty('--accent', accentFor(item.category));
+    detailView.style.setProperty('--accent', accentFor(index));
     detailDuration.textContent = item.duration ? `⏱ ${item.duration}` : '';
     detailTitle.textContent = item.title;
     detailDescription.textContent = item.description || '';
